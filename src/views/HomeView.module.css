@@ -1,0 +1,286 @@
+.homePage {
+  width: 100%;
+  max-width: var(--max-width-site);
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 48px);
+  display: flex;
+  flex-direction: column;
+}
+
+.heroBand {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-6);
+  padding: var(--header-height-initial) 0 48px;
+  width: 100%;
+  box-sizing: border-box;
+  animation: heroIn 650ms var(--ease-calm) forwards;
+}
+
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroBand {
+    animation: none;
+  }
+}
+
+.heroTitle {
+  font-size: clamp(20px, 3.2vw, 44px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+  width: 100%;
+  max-width: 100%;
+  white-space: nowrap;
+  margin: 0 auto;
+  box-sizing: border-box;
+  color: var(--color-ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name='color-scheme'][content='light'])) .heroTitle {
+    background: linear-gradient(90deg, var(--color-ink) 0%, var(--color-ink) 18%, var(--color-accent) 82%, var(--color-accent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  :root:not(:has(> head > meta[name='color-scheme'][content='light'])) .heroAside {
+    color: var(--color-ink-muted);
+  }
+}
+
+:root:has(> head > meta[name='color-scheme'][content='dark']) .heroTitle {
+  background: linear-gradient(90deg, var(--color-ink) 0%, var(--color-ink) 18%, var(--color-accent) 82%, var(--color-accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+:root:has(> head > meta[name='color-scheme'][content='dark']) .heroAside {
+  color: var(--color-ink-muted);
+}
+
+.heroAside {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-accent);
+  margin: 0 auto;
+}
+
+.heroDot {
+  opacity: 0.45;
+  user-select: none;
+}
+
+.scrollCue {
+  position: absolute;
+  bottom: clamp(36px, 5.5vh, 56px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  opacity: 0.8;
+  cursor: pointer;
+  transition: opacity 180ms var(--ease-calm), color 180ms var(--ease-calm), transform 180ms var(--ease-calm);
+}
+
+.scrollCue:hover {
+  opacity: 1;
+  color: var(--color-accent);
+  transform: translateX(-50%) translateY(3px);
+}
+
+.scrollArrow {
+  font-size: 16px;
+  line-height: 1;
+  color: var(--color-accent);
+  animation: cueBounce 2.2s infinite ease-in-out;
+}
+
+@keyframes cueBounce {
+  0%, 100% { transform: translateY(0); opacity: 0.7; }
+  50% { transform: translateY(4px); opacity: 1; }
+}
+
+.glimpseBand {
+  min-height: calc(100dvh - 65px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.glimpseBand::before {
+  content: '';
+  flex: 1;
+  min-height: 24px;
+}
+
+.diptychGrid {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(48px, 6.5vw, 96px);
+  width: 100%;
+  max-width: var(--max-width-site);
+}
+
+.diptychCol {
+  border-top: 1px solid var(--color-border-strong);
+  padding-top: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 280px;
+  cursor: pointer;
+  background: transparent;
+  outline: none;
+  transition: transform 240ms var(--ease-calm), border-top-color 240ms var(--ease-calm);
+}
+
+.diptychCol:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 8px;
+  border-radius: var(--radius-sm);
+}
+
+.diptychCol:hover {
+  transform: translateY(-2px);
+  border-top-color: var(--color-ink);
+}
+
+.diptychColEditorial:hover {
+  border-top-color: var(--color-accent);
+}
+
+.diptychHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.diptychMarker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.diptychYear {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-muted);
+  opacity: 0.65;
+}
+
+.diptychBody {
+  margin: var(--space-6) 0 auto;
+}
+
+.diptychSansTitle {
+  font-size: clamp(30px, 3.2vw, 40px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--color-ink);
+}
+
+.diptychSerifTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(33px, 3.5vw, 44px);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  color: var(--color-ink);
+}
+
+.diptychDesc {
+  margin-top: var(--space-4);
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--color-ink-muted);
+  max-width: 42ch;
+}
+
+.diptychFooter {
+  padding-top: var(--space-6);
+}
+
+.diptychAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--color-accent);
+  transition: transform 180ms var(--ease-calm);
+}
+
+.diptychArrow {
+  transition: transform 180ms var(--ease-calm);
+}
+
+.diptychCol:hover .diptychArrow {
+  transform: translateX(4px);
+}
+
+.archiveInvitation {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  color: var(--color-ink-muted);
+  text-align: center;
+}
+
+.invitationLink {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--color-border-strong);
+  cursor: pointer;
+  transition: color 180ms var(--ease-calm), text-decoration-color 180ms var(--ease-calm);
+}
+
+.invitationLink:hover {
+  color: var(--color-accent);
+  text-decoration-color: var(--color-accent);
+}
