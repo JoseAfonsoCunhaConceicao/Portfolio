@@ -1,0 +1,123 @@
+/* Design Tokens: Studio Off-White (Light) & Matte Slate (Dark) with Garnet Accent */
+:root {
+  color-scheme: light dark;
+
+  --raw-bg-light: #f8f8f6;
+  --raw-bg-dark: #0c0c0d;
+  --raw-surface-light: #ffffff;
+  --raw-surface-dark: #141416;
+  --raw-surface-subtle-light: #efeeea;
+  --raw-surface-subtle-dark: #1c1c20;
+  --raw-ink-light: #141413;
+  --raw-ink-dark: #f2f2ef;
+  --raw-ink-muted-light: #666560;
+  --raw-ink-muted-dark: #94948e;
+  --raw-border-light: rgba(20, 20, 19, 0.09);
+  --raw-border-dark: rgba(242, 242, 239, 0.1);
+  --raw-border-strong-light: rgba(20, 20, 19, 0.22);
+  --raw-border-strong-dark: rgba(242, 242, 239, 0.24);
+  --raw-accent-light: #9e2a2b;
+  --raw-accent-dark: #e06d6e;
+  --raw-scroll-track-light: #efeeea;
+  --raw-scroll-track-dark: #141416;
+  --raw-scroll-thumb-light: #9e9d96;
+  --raw-scroll-thumb-dark: #525257;
+
+  --color-bg: var(--raw-bg-light);
+  --color-surface: var(--raw-surface-light);
+  --color-surface-subtle: var(--raw-surface-subtle-light);
+  --color-ink: var(--raw-ink-light);
+  --color-ink-muted: var(--raw-ink-muted-light);
+  --color-border: var(--raw-border-light);
+  --color-border-strong: var(--raw-border-strong-light);
+  --color-accent: var(--raw-accent-light);
+  --color-scroll-track: var(--raw-scroll-track-light);
+  --color-scroll-thumb: var(--raw-scroll-thumb-light);
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-pill: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  --max-width-site: 1220px;
+  --max-width-reading: 65ch;
+  --header-height-initial: 92px;
+  --header-height-scrolled: 58px;
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --glass-timing: cubic-bezier(0.16, 1, 0.3, 1);
+  --glass-opacity: 0.22;
+  --glass-blur: 8px;
+  --glass-refraction: 1;
+  --glass-saturation: 217%;
+
+  &:has(> head > meta[name='color-scheme'][content='dark']) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name='color-scheme'][content='light']) {
+    color-scheme: light;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: var(--raw-bg-dark);
+    --color-surface: var(--raw-surface-dark);
+    --color-surface-subtle: var(--raw-surface-subtle-dark);
+    --color-ink: var(--raw-ink-dark);
+    --color-ink-muted: var(--raw-ink-muted-dark);
+    --color-border: var(--raw-border-dark);
+    --color-border-strong: var(--raw-border-strong-dark);
+    --color-accent: var(--raw-accent-dark);
+    --color-scroll-track: var(--raw-scroll-track-dark);
+    --color-scroll-thumb: var(--raw-scroll-thumb-dark);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --color-bg: light-dark(var(--raw-bg-light), var(--raw-bg-dark));
+    --color-surface: light-dark(var(--raw-surface-light), var(--raw-surface-dark));
+    --color-surface-subtle: light-dark(var(--raw-surface-subtle-light), var(--raw-surface-subtle-dark));
+    --color-ink: light-dark(var(--raw-ink-light), var(--raw-ink-dark));
+    --color-ink-muted: light-dark(var(--raw-ink-muted-light), var(--raw-ink-muted-dark));
+    --color-border: light-dark(var(--raw-border-light), var(--raw-border-dark));
+    --color-border-strong: light-dark(var(--raw-border-strong-light), var(--raw-border-strong-dark));
+    --color-accent: light-dark(var(--raw-accent-light), var(--raw-accent-dark));
+    --color-scroll-track: light-dark(var(--raw-scroll-track-light), var(--raw-scroll-track-dark));
+    --color-scroll-thumb: light-dark(var(--raw-scroll-thumb-light), var(--raw-scroll-thumb-dark));
+  }
+}
+
+html {
+  accent-color: var(--color-accent);
+  scrollbar-color: var(--color-scroll-thumb) var(--color-scroll-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  :root::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  :root::-webkit-scrollbar-thumb {
+    background: var(--color-scroll-thumb);
+  }
+
+  :root::-webkit-scrollbar-track {
+    background: var(--color-scroll-track);
+  }
+}

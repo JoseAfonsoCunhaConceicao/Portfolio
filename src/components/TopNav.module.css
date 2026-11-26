@@ -1,0 +1,243 @@
+.siteHeader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.headerInner {
+  pointer-events: auto;
+  position: relative;
+  width: 100%;
+  max-width: var(--max-width-site);
+  height: var(--header-height-initial);
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 48px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--space-4);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .headerInner {
+    transition:
+      max-width 0.72s var(--glass-timing),
+      height 0.72s var(--glass-timing),
+      margin-top 0.72s var(--glass-timing),
+      padding 0.72s var(--glass-timing),
+      background 0.72s var(--glass-timing),
+      border-color 0.72s var(--glass-timing),
+      box-shadow 0.72s var(--glass-timing);
+  }
+}
+
+.groupLeft {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+}
+
+.groupRight {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.navLink {
+  position: relative;
+  padding: 6px 2px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-ink-muted);
+  transition: color 180ms var(--ease-calm);
+}
+
+.navLink:hover {
+  color: var(--color-ink);
+}
+
+.navLinkActive {
+  color: var(--color-ink);
+}
+
+.navLinkActive::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background-color: var(--color-accent);
+}
+
+.brandBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--color-ink);
+}
+
+.brandName {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.brandTagWrap {
+  max-height: 24px;
+  overflow: hidden;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 0.5s ease,
+    transform 0.55s var(--glass-timing),
+    max-height 0.65s var(--glass-timing);
+}
+
+.brandTag {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.mobileMenuBtn {
+  display: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-ink-muted);
+}
+
+.mobileSpacer {
+  display: none;
+  width: 34px;
+  height: 34px;
+}
+
+/* Scrolled State: Floating Pill + Optical Liquid Glass */
+.isScrolled .headerInner {
+  max-width: min(calc(100% - 2.5rem), 840px);
+  height: var(--header-height-scrolled);
+  margin-top: 14px;
+  padding: 0 28px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, calc(var(--glass-opacity) * 1.15)) 0%,
+    rgba(255, 255, 255, calc(var(--glass-opacity) * 0.72)) 50%,
+    rgba(255, 255, 255, calc(var(--glass-opacity) * 1.05)) 100%
+  );
+  border-color: rgba(255, 255, 255, calc(0.32 + var(--glass-refraction) * 0.52));
+  box-shadow:
+    0 20px 42px -12px rgba(0, 0, 0, calc(0.07 + var(--glass-refraction) * 0.08)),
+    0 4px 12px -2px rgba(0, 0, 0, 0.04),
+    inset 0 1.5px 1px 0 rgba(255, 255, 255, calc(var(--glass-refraction) * 0.95)),
+    inset 0 -1.5px 2px 0 rgba(255, 255, 255, calc(var(--glass-refraction) * 0.35)),
+    inset 0 0 16px 0 rgba(255, 255, 255, calc(var(--glass-refraction) * 0.22));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)) contrast(108%) brightness(106%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)) contrast(108%) brightness(106%);
+}
+
+:root[data-optical-glass='on'] .isScrolled .headerInner {
+  backdrop-filter: url(#liquid-glass-refraction) saturate(var(--glass-saturation)) contrast(106%);
+  -webkit-backdrop-filter: url(#liquid-glass-refraction) saturate(var(--glass-saturation)) contrast(106%);
+}
+
+.isScrolled .headerInner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, calc(var(--glass-refraction) * 0.42)) 0%,
+    rgba(255, 255, 255, calc(var(--glass-refraction) * 0.12)) 48%,
+    rgba(255, 255, 255, calc(var(--glass-refraction) * 0.26)) 100%
+  );
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+.isScrolled .brandTagWrap {
+  opacity: 0;
+  max-height: 0;
+  transform: translateY(-5px) scale(0.9);
+  pointer-events: none;
+}
+
+.isScrolled .navLink {
+  font-size: 13px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name='color-scheme'][content='light'])) .isScrolled .headerInner {
+    background: linear-gradient(
+      135deg,
+      rgba(28, 28, 32, calc(var(--glass-opacity) * 1.35)) 0%,
+      rgba(16, 16, 19, calc(var(--glass-opacity) * 0.85)) 50%,
+      rgba(28, 28, 32, calc(var(--glass-opacity) * 1.25)) 100%
+    );
+    border-color: rgba(255, 255, 255, calc(0.08 + var(--glass-refraction) * 0.16));
+    box-shadow:
+      0 22px 50px -10px rgba(0, 0, 0, 0.75),
+      inset 0 1.5px 1px 0 rgba(255, 255, 255, calc(var(--glass-refraction) * 0.32)),
+      inset 0 -1px 2px 0 rgba(0, 0, 0, 0.45);
+  }
+}
+
+:root:has(> head > meta[name='color-scheme'][content='dark']) .isScrolled .headerInner {
+  background: linear-gradient(
+    135deg,
+    rgba(28, 28, 32, calc(var(--glass-opacity) * 1.35)) 0%,
+    rgba(16, 16, 19, calc(var(--glass-opacity) * 0.85)) 50%,
+    rgba(28, 28, 32, calc(var(--glass-opacity) * 1.25)) 100%
+  );
+  border-color: rgba(255, 255, 255, calc(0.08 + var(--glass-refraction) * 0.16));
+  box-shadow:
+    0 22px 50px -10px rgba(0, 0, 0, 0.75),
+    inset 0 1.5px 1px 0 rgba(255, 255, 255, calc(var(--glass-refraction) * 0.32)),
+    inset 0 -1px 2px 0 rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 860px) {
+  .navLinks {
+    display: none;
+  }
+
+  .mobileMenuBtn,
+  .mobileSpacer {
+    display: inline-flex;
+  }
+
+  .headerInner {
+    padding: 0 var(--space-4);
+  }
+}
