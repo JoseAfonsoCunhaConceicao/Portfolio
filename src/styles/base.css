@@ -165,3 +165,128 @@ dialog::backdrop {
     }
   }
 }
+
+/* View Transitions API: Scoped Content Transitions (Navbar & Chrome are decoupled) */
+:root {
+  view-transition-name: none;
+}
+
+.appMain {
+  view-transition-name: page-content;
+}
+
+::view-transition-group(page-content) {
+  animation-duration: 260ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+::view-transition-old(page-content) {
+  animation: pageContentExit 130ms var(--ease-calm) forwards;
+}
+
+::view-transition-new(page-content) {
+  animation: pageContentEnter 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pageContentExit {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes pageContentEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scrolled navigation: fast cross-fade without vertical displacement */
+:root.no-hero-morph::view-transition-old(page-content) {
+  animation: pageContentFastExit 90ms ease-out forwards;
+}
+
+:root.no-hero-morph::view-transition-new(page-content) {
+  animation: pageContentFastEnter 160ms var(--ease-calm) forwards;
+}
+
+:root.no-hero-morph :is([class*='heroTitle'], [class*='prologueStage'], [class*='heroAside'], [class*='prologueAside']) {
+  view-transition-name: none !important;
+}
+
+@keyframes pageContentFastExit { from { opacity: 1; } to { opacity: 0; } }
+@keyframes pageContentFastEnter { from { opacity: 0; } to { opacity: 1; } }
+
+/* Hero Stage Optical Dissolve & Focus Morph */
+::view-transition-group(hero-stage) {
+  animation-duration: 360ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+::view-transition-old(hero-stage) { animation: heroStageOut 160ms ease-out forwards; }
+::view-transition-new(hero-stage) { animation: heroStageIn 340ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+@keyframes heroStageOut { to { opacity: 0; filter: blur(3px); transform: scale(0.985); } }
+@keyframes heroStageIn { from { opacity: 0; filter: blur(3px); transform: scale(1.015); } to { opacity: 1; filter: blur(0px); transform: scale(1); } }
+
+::view-transition-group(hero-subtitle) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+::view-transition-old(hero-subtitle) { animation: heroSubtitleOut 140ms ease-out forwards; }
+::view-transition-new(hero-subtitle) { animation: heroSubtitleIn 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+@keyframes heroSubtitleOut { to { opacity: 0; transform: translateY(-4px); } }
+@keyframes heroSubtitleIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Nav Indicator Fluid Sliding (Intra-cluster) & Tunnel (Cross-cluster) */
+::view-transition-group(nav-indicator-left),
+::view-transition-group(nav-indicator-right) {
+  animation-duration: 360ms;
+  animation-timing-function: cubic-bezier(0.34, 1.18, 0.36, 1);
+  overflow: visible;
+}
+::view-transition-image-pair(nav-indicator-left),
+::view-transition-image-pair(nav-indicator-right) { overflow: visible; }
+
+:root:not([data-nav-cross='true'])::view-transition-old(nav-indicator-left),
+:root:not([data-nav-cross='true'])::view-transition-old(nav-indicator-right) { animation: none; opacity: 0; }
+:root:not([data-nav-cross='true'])::view-transition-new(nav-indicator-left),
+:root:not([data-nav-cross='true'])::view-transition-new(nav-indicator-right) { animation: none; opacity: 1; }
+
+:root[data-nav-cross='true'][data-nav-dir='forward']::view-transition-old(nav-indicator-left),
+:root[data-nav-cross='true'][data-nav-dir='forward']::view-transition-old(nav-indicator-right) {
+  animation: navTunnelExitForward 200ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+:root[data-nav-cross='true'][data-nav-dir='forward']::view-transition-new(nav-indicator-left),
+:root[data-nav-cross='true'][data-nav-dir='forward']::view-transition-new(nav-indicator-right) {
+  animation: navTunnelEnterForward 260ms cubic-bezier(0.16, 1, 0.3, 1) 70ms both;
+}
+
+:root[data-nav-cross='true'][data-nav-dir='backward']::view-transition-old(nav-indicator-left),
+:root[data-nav-cross='true'][data-nav-dir='backward']::view-transition-old(nav-indicator-right) {
+  animation: navTunnelExitBackward 200ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+:root[data-nav-cross='true'][data-nav-dir='backward']::view-transition-new(nav-indicator-left),
+:root[data-nav-cross='true'][data-nav-dir='backward']::view-transition-new(nav-indicator-right) {
+  animation: navTunnelEnterBackward 260ms cubic-bezier(0.16, 1, 0.3, 1) 70ms both;
+}
+
+@keyframes navTunnelExitForward {
+  from { clip-path: inset(0 0 0 0); transform: translateX(0); opacity: 1; }
+  to { clip-path: inset(0 0 0 100%); transform: translateX(18px); opacity: 0; }
+}
+@keyframes navTunnelEnterForward {
+  from { clip-path: inset(0 100% 0 0); transform: translateX(-18px); opacity: 0; }
+  to { clip-path: inset(0 0 0 0); transform: translateX(0); opacity: 1; }
+}
+@keyframes navTunnelExitBackward {
+  from { clip-path: inset(0 0 0 0); transform: translateX(0); opacity: 1; }
+  to { clip-path: inset(0 100% 0 0); transform: translateX(-18px); opacity: 0; }
+}
+@keyframes navTunnelEnterBackward {
+  from { clip-path: inset(0 0 0 100%); transform: translateX(18px); opacity: 0; }
+  to { clip-path: inset(0 0 0 0); transform: translateX(0); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+  }
+}

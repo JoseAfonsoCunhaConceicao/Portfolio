@@ -10,6 +10,18 @@ export interface GlassSettings {
 
 export type GlassPresetKey = 'balanced' | 'crystal' | 'frosted' | 'subtle';
 
+export interface GlassPresetItem {
+  readonly key: GlassPresetKey;
+  readonly label: string;
+}
+
+export const GLASS_PRESET_ITEMS: readonly GlassPresetItem[] = [
+  { key: 'balanced', label: 'Equilibrado' },
+  { key: 'crystal', label: 'Cristalino' },
+  { key: 'frosted', label: 'Fosco' },
+  { key: 'subtle', label: 'Discreto' },
+];
+
 export const GLASS_PRESETS: Record<GlassPresetKey, Omit<GlassSettings, 'forceScrolled'>> = {
   balanced: { intensity: 65, transparency: 60, blur: 14, refraction: 80 },
   crystal: { intensity: 85, transparency: 78, blur: 8, refraction: 100 },

@@ -1,0 +1,315 @@
+.archiveSection {
+  width: 100%;
+  max-width: var(--max-width-site);
+  min-height: calc(100dvh - 72px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: clamp(64px, 10vh, 120px) auto 0;
+  padding: clamp(56px, 8vh, 88px) 0 clamp(20px, 3vh, 40px);
+  box-sizing: border-box;
+}
+
+.archiveHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--color-border-strong);
+  padding-bottom: var(--space-4);
+  margin-bottom: 0;
+}
+
+.archiveCount {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+}
+
+.tableRoot {
+  width: 100%;
+  min-height: clamp(380px, 52vh, 490px);
+  display: flex;
+  flex-direction: column;
+}
+
+.tableBody {
+  display: flex;
+  flex-direction: column;
+}
+
+.tableBodyForward {
+  animation: pageSlideForward 620ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.tableBodyBackward {
+  animation: pageSlideBackward 620ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes pageSlideForward {
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pageSlideBackward {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.tableHeaderRow {
+  display: grid;
+  grid-template-columns: 80px 1.8fr 1.6fr 1.4fr 140px;
+  align-items: center;
+  padding: 16px 12px 14px;
+  border-bottom: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  opacity: 0.75;
+}
+
+.tableRow {
+  display: grid;
+  grid-template-columns: 80px 1.8fr 1.6fr 1.4fr 140px;
+  align-items: center;
+  padding: clamp(10px, 1.4vh, 16px) 12px;
+  border-bottom: 1px solid var(--color-border);
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  width: 100%;
+  outline: none;
+  transition:
+    background 180ms var(--ease-calm),
+    transform 180ms var(--ease-calm),
+    border-color 180ms var(--ease-calm);
+}
+
+.tableRow:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+  border-radius: var(--radius-sm);
+}
+
+.tableRow:hover {
+  background: color-mix(in srgb, var(--color-surface-hover) 75%, transparent);
+  border-bottom-color: var(--color-border-strong);
+}
+
+.colYear {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-ink-muted);
+}
+
+.colTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.titleText {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+  transition: color 180ms var(--ease-calm);
+}
+
+.tableRow:hover .titleText {
+  color: var(--color-accent);
+}
+
+.colCategory {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-ink-muted);
+}
+
+.colStack {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-ink-muted);
+  opacity: 0.85;
+}
+
+.colAction {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--color-accent);
+}
+
+.actionArrow {
+  transition: transform 180ms var(--ease-calm);
+}
+
+.tableRow:hover .actionArrow {
+  transform: translateX(3px);
+}
+
+@media (max-width: 900px) {
+  .tableHeaderRow {
+    grid-template-columns: 64px 1.5fr 1fr 120px;
+  }
+  .tableRow {
+    grid-template-columns: 64px 1.5fr 1fr 120px;
+  }
+  .colCategory {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .tableHeaderRow {
+    display: none;
+  }
+  .tableRow {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 16px 4px;
+  }
+  .colStack {
+    display: none;
+  }
+  .colAction {
+    margin-top: 4px;
+    justify-content: flex-start;
+  }
+}
+
+.filterWrap { position: relative; display: flex; align-items: center; gap: var(--space-3); min-width: 0; flex: 1; }
+
+.filterBar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  border: none;
+  background: transparent;
+  overflow: hidden;
+  transition:
+    width 520ms cubic-bezier(0.4, 0, 0.2, 1),
+    padding-right 520ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.filterBarOpen {
+  padding-right: 12px;
+}
+
+.filterPill {
+  position: relative; width: 34px; height: 34px; margin: 4px; padding: 0; border-radius: 50%; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: none; background: transparent; color: var(--color-ink-muted);
+  cursor: pointer; transition: background-color 150ms var(--ease-calm), color 150ms var(--ease-calm);
+}
+.filterBar:not(.filterBarOpen) .filterPill:hover { background-color: var(--color-surface-subtle); color: var(--color-accent); }
+.filterBarOpen .filterPill:hover { color: var(--color-accent); }
+.filterPillFiltered { color: var(--color-ink); }
+
+.filterInline {
+  display: flex; align-items: center; flex-wrap: nowrap; white-space: nowrap; gap: 8px; padding: 0 0 0 4px;
+  opacity: 0; pointer-events: none; transition: opacity 420ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.filterInlineOpen { opacity: 1; pointer-events: auto; }
+
+.filterSep { width: 1px; height: 18px; background: var(--color-border-strong); margin: 0 6px; flex-shrink: 0; }
+
+.filterGroup {
+  position: relative;
+  display: flex; align-items: center; flex-wrap: nowrap; white-space: nowrap; gap: 10px; flex-shrink: 0;
+  padding: 3px 6px;
+}
+
+.clearBtn {
+  display: inline-flex; align-items: center; gap: 4px; background: transparent; border: none;
+  font-family: var(--font-mono); font-size: 11px; color: var(--color-ink-muted); cursor: pointer; padding: 4px 6px;
+  transition: color 180ms var(--ease-calm), opacity 180ms var(--ease-calm);
+}
+.clearBtn:hover:not(:disabled) { color: var(--color-accent); }
+.clearBtn:disabled { opacity: 0.28; cursor: default; }
+
+
+
+.filterGroupLabel {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  opacity: 0.55;
+  margin-right: 2px;
+}
+
+.filterChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filterChip {
+  position: relative; padding: 3px 1px; border: none; background: transparent;
+  font-family: var(--font-mono); font-size: 11px; color: var(--color-ink-muted); cursor: pointer;
+  transition: color 180ms var(--ease-calm);
+}
+.filterChip:hover, .filterChipActive { color: var(--color-ink); }
+
+.groupIndicator {
+  position: absolute; left: 0; bottom: 3px; height: 1.5px;
+  background: var(--color-accent); border-radius: 1px; pointer-events: none;
+  transition:
+    transform 360ms cubic-bezier(0.34, 1.18, 0.36, 1),
+    width 360ms cubic-bezier(0.34, 1.18, 0.36, 1),
+    opacity 200ms var(--ease-calm);
+}
+
+.emptyRow {
+  padding: 40px 12px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-ink-muted);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.pagination { position: relative; display: inline-flex; align-items: center; justify-content: center; align-self: center; gap: var(--space-5); margin-top: var(--space-4); }
+.pageItem { display: inline-flex; align-items: center; gap: var(--space-5); }
+.pageDot { font-family: var(--font-mono); font-size: 12px; color: var(--color-ink-muted); opacity: 0.45; user-select: none; }
+
+.pageNumBtn {
+  position: relative;
+  padding: 4px 2px;
+  border: none;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+  transition: color 180ms var(--ease-calm);
+}
+.pageNumBtn:hover, .pageNumBtnActive { color: var(--color-ink); }
+.pageIndicator {
+  position: absolute; left: 0; bottom: 0; height: 1.5px;
+  background: var(--color-accent); border-radius: 1px; pointer-events: none;
+  transition:
+    transform 360ms cubic-bezier(0.34, 1.18, 0.36, 1),
+    width 360ms cubic-bezier(0.34, 1.18, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tableRow, .actionArrow, .titleText { transition: none; }
+  .tableRow:hover .actionArrow { transform: none; }
+}

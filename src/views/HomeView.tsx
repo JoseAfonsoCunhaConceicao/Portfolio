@@ -2,6 +2,7 @@ import { useCallback } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { assertCondition } from '../core/assert';
 import { CHRONICLES, PROJECTS } from '../core/data';
+import { useSessionVisited } from '../hooks/useSessionVisited';
 import type { ChronicleEntry, ProjectEntry, RouteId } from '../core/types';
 import styles from './HomeView.module.css';
 
@@ -49,14 +50,19 @@ function smoothScrollToTarget(durationMs = 850): void {
 
 interface HeroSectionProps {
   readonly onExplore: () => void;
+  readonly hasVisited: boolean;
 }
 
-function HeroSection({ onExplore }: HeroSectionProps) {
+function HeroSection({ onExplore, hasVisited }: HeroSectionProps) {
   assertCondition(typeof onExplore === 'function', 'onExplore must be a function');
+  assertCondition(typeof hasVisited === 'boolean', 'hasVisited must be a boolean');
+
+  const heroClass = hasVisited ? `${styles.heroBand} ${styles.heroBandVisited}` : styles.heroBand;
+
   return (
-    <section className={styles.heroBand} aria-label="Introdução">
+    <section className={heroClass} aria-label="Introdução">
       <h1 className={styles.heroTitle}>
-        Segurança no software, personalidade nas palavras.
+        Segurança no software, personalidade nas palavras
       </h1>
 
       <p className={styles.heroAside}>
@@ -170,22 +176,24 @@ function ArchiveInvitation({ onNavigate }: ArchiveInvitationProps) {
 
   return (
     <div className={styles.archiveInvitation}>
-      <span>Explore o arquivo completo n'</span>
-      <button
-        type="button"
-        className={styles.invitationLink}
-        onClick={() => onNavigate('workshop')}
-      >
-        A Oficina
-      </button>
-      <span> e n'</span>
-      <button
-        type="button"
-        className={styles.invitationLink}
-        onClick={() => onNavigate('voice')}
-      >
-        A Voz
-      </button>
+      <p className={styles.invitationText}>
+        <span>Explore o arquivo completo n&apos;</span>
+        <button
+          type="button"
+          className={styles.invitationLink}
+          onClick={() => onNavigate('workshop')}
+        >
+          A Oficina
+        </button>
+        <span>{' '}e n&apos;</span>
+        <button
+          type="button"
+          className={styles.invitationLink}
+          onClick={() => onNavigate('voice')}
+        >
+          A Voz
+        </button>
+      </p>
     </div>
   );
 }
@@ -220,6 +228,7 @@ export function HomeView({ onOpenProject, onOpenChronicle, onNavigate }: HomeVie
   assertCondition(typeof onOpenChronicle === 'function', 'onOpenChronicle must be a function');
   assertCondition(typeof onNavigate === 'function', 'onNavigate must be a function');
 
+  const hasVisited = useSessionVisited('inicio');
   const bestProject = PROJECTS.find((item) => item.isBest) ?? PROJECTS[0];
   const latestChronicle = CHRONICLES[0];
   const chronicleYear = latestChronicle.date.split('.')[0];
@@ -230,7 +239,7 @@ export function HomeView({ onOpenProject, onOpenChronicle, onNavigate }: HomeVie
 
   return (
     <main className={styles.homePage}>
-      <HeroSection onExplore={handleExplore} />
+      <HeroSection onExplore={handleExplore} hasVisited={hasVisited} />
       <DiptychSection
         project={bestProject}
         chronicle={latestChronicle}

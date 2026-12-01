@@ -1,10 +1,10 @@
-import { useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Menu } from 'lucide-react';
+import { assertCondition } from '../core/assert';
 import { AUTHOR_PROFILE } from '../core/data';
 import type { GlassSettings } from '../core/glass';
 import type { LensMapOptions } from '../core/lens';
 import type { RouteId } from '../core/types';
-import { useElementSize } from '../hooks/useElementSize';
 import { useNavbarScroll } from '../hooks/useNavbarScroll';
 import { LiquidGlassFilter } from './LiquidGlassFilter';
 import { MobileMenuDialog } from './MobileMenuDialog';
@@ -30,9 +30,14 @@ function NavLinksGroup(props: {
   readonly items: readonly { readonly id: RouteId; readonly label: string }[];
   readonly activeRoute: RouteId;
   readonly onNavigate: (route: RouteId) => void;
+  readonly onResetExpanded?: () => void;
   readonly label: string;
+  readonly groupTransitionName: string;
 }) {
-  const { items, activeRoute, onNavigate, label } = props;
+  const { items, activeRoute, onNavigate, onResetExpanded, label, groupTransitionName } = props;
+  assertCondition(items.length > 0, 'items must not be empty');
+  assertCondition(label.length > 0, 'label must not be empty');
+
   return (
     <nav className={styles.navLinks} aria-label={label}>
       {items.map((item) => {
@@ -44,9 +49,21 @@ function NavLinksGroup(props: {
             type="button"
             className={cls}
             aria-current={active ? 'page' : undefined}
-            onClick={() => onNavigate(item.id)}
+            onClick={() => {
+              if (item.id === 'home' && activeRoute === 'home') {
+                onResetExpanded?.();
+              }
+              onNavigate(item.id);
+            }}
           >
-            {item.label}
+            <span>{item.label}</span>
+            {active && (
+              <span
+                className={styles.activeIndicator}
+                style={{ viewTransitionName: groupTransitionName }}
+                aria-hidden="true"
+              />
+            )}
           </button>
         );
       })}
@@ -55,6 +72,9 @@ function NavLinksGroup(props: {
 }
 
 function TopNavBrand({ onHome }: { readonly onHome: () => void }) {
+  assertCondition(typeof onHome === 'function', 'onHome must be a function');
+  assertCondition(AUTHOR_PROFILE.name.length > 0, 'AUTHOR_PROFILE.name must not be empty');
+
   return (
     <button
       type="button"
@@ -71,31 +91,76 @@ function TopNavBrand({ onHome }: { readonly onHome: () => void }) {
 }
 
 const NAVBAR_LENS_MAP: LensMapOptions = {
-  width: 320,
-  height: 64,
-  cornerRadius: 32,
-  bezel: 24,
+  width: 840,
+  height: 58,
+  cornerRadius: 29,
+  bezel: 22,
 };
 
+function useNavMorphState(compact: boolean): boolean {
+  const [isMorphing, setIsMorphing] = useState(false);
+  const prevCompactRef = useRef(compact);
+
+  useEffect(() => {
+    if (prevCompactRef.current !== compact) {
+      prevCompactRef.current = compact;
+      setIsMorphing(true);
+      const timer = window.setTimeout(() => setIsMorphing(false), 540);
+      return () => window.clearTimeout(timer);
+    }
+  }, [compact]);
+
+  return isMorphing;
+}
+
+function useNavTargetWidth(): number {
+  const [navWidth, setNavWidth] = useState(840);
+  useEffect(() => {
+    const onResize = () => {
+      if (typeof window !== 'undefined') {
+        setNavWidth(Math.min(840, Math.max(320, window.innerWidth - 40)));
+      }
+    };
+    onResize();
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+  return navWidth;
+}
+
 export function TopNav({ activeRoute, glassSettings, onNavigate }: TopNavProps) {
-  const isScrolled = useNavbarScroll();
+  assertCondition(typeof activeRoute === 'string', 'activeRoute must be a string');
+  assertCondition(typeof onNavigate === 'function', 'onNavigate must be a function');
+
+  const { isScrolled, resetToExpanded } = useNavbarScroll(activeRoute);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const innerRef = useRef<HTMLDivElement>(null);
-  const pillSize = useElementSize(innerRef, { width: 840, height: 58 });
 
   const compact = isScrolled || glassSettings.forceScrolled;
+  const isMorphing = useNavMorphState(compact);
+  const navWidth = useNavTargetWidth();
+
+  const baseScale = compact ? 24 : 16;
+  const dynamicScale = isMorphing ? baseScale + 6 : baseScale;
   const headerClass = compact ? `${styles.siteHeader} ${styles.isScrolled}` : styles.siteHeader;
+
+  const handleBrandHome = useCallback((): void => {
+    if (activeRoute === 'home') {
+      resetToExpanded();
+    }
+    onNavigate('home');
+  }, [activeRoute, onNavigate, resetToExpanded]);
 
   return (
     <>
       <LiquidGlassFilter
         filterId="liquid-glass-refraction"
-        width={pillSize.width}
-        height={pillSize.height}
+        width={compact ? navWidth : 1240}
+        height={compact ? 58 : 76}
         lensMap={NAVBAR_LENS_MAP}
         refraction={glassSettings.refraction}
         blur={glassSettings.blur}
-        maxScale={24}
+        maxScale={dynamicScale}
       />
 
       <header className={headerClass}>
@@ -109,13 +174,26 @@ export function TopNav({ activeRoute, glassSettings, onNavigate }: TopNavProps) 
             >
               <Menu size={14} aria-hidden="true" />
             </button>
-            <NavLinksGroup items={LEFT_ITEMS} activeRoute={activeRoute} onNavigate={onNavigate} label="Navegação esquerda" />
+            <NavLinksGroup
+              items={LEFT_ITEMS}
+              activeRoute={activeRoute}
+              onNavigate={onNavigate}
+              onResetExpanded={resetToExpanded}
+              label="Navegação esquerda"
+              groupTransitionName="nav-indicator-left"
+            />
           </div>
 
-          <TopNavBrand onHome={() => onNavigate('home')} />
+          <TopNavBrand onHome={handleBrandHome} />
 
           <div className={styles.groupRight}>
-            <NavLinksGroup items={RIGHT_ITEMS} activeRoute={activeRoute} onNavigate={onNavigate} label="Navegação direita" />
+            <NavLinksGroup
+              items={RIGHT_ITEMS}
+              activeRoute={activeRoute}
+              onNavigate={onNavigate}
+              label="Navegação direita"
+              groupTransitionName="nav-indicator-right"
+            />
             <span className={styles.mobileSpacer} aria-hidden="true" />
           </div>
         </div>

@@ -31,16 +31,19 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .headerInner {
+    will-change: max-width, height, margin-top, padding;
+    transform: translateZ(0);
     transition:
-      max-width 0.72s var(--glass-timing),
-      height 0.72s var(--glass-timing),
-      margin-top 0.72s var(--glass-timing),
-      padding 0.72s var(--glass-timing),
-      background 0.72s var(--glass-timing),
-      border-color 0.72s var(--glass-timing),
-      box-shadow 0.72s var(--glass-timing);
+      max-width 740ms cubic-bezier(0.34, 1.18, 0.36, 1),
+      height 740ms cubic-bezier(0.34, 1.18, 0.36, 1),
+      margin-top 740ms cubic-bezier(0.34, 1.18, 0.36, 1),
+      padding 740ms cubic-bezier(0.34, 1.18, 0.36, 1),
+      background 740ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 740ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 740ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 }
+
 
 .groupLeft {
   display: flex;
@@ -78,14 +81,14 @@
   color: var(--color-ink);
 }
 
-.navLinkActive::after {
-  content: '';
+.activeIndicator {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
   height: 1.5px;
   background-color: var(--color-accent);
+  border-radius: 1px;
 }
 
 .brandBtn {
@@ -110,9 +113,9 @@
   opacity: 1;
   transform: translateY(0) scale(1);
   transition:
-    opacity 0.5s ease,
-    transform 0.55s var(--glass-timing),
-    max-height 0.65s var(--glass-timing);
+    opacity 0.4s ease,
+    transform 0.48s cubic-bezier(0.34, 1.18, 0.36, 1),
+    max-height 0.52s cubic-bezier(0.34, 1.18, 0.36, 1);
 }
 
 .brandTag {
