@@ -24,7 +24,7 @@ const MONOGRAPH_MAP = {
 
 function formatTitle(name) {
   return name
-    .replace(/-(ASA|IAC|IAED|LP|FP)-Project$/i, '')
+    .replace(/-[A-Z0-9]+-Project$/i, '')
     .replace(/-/g, ' ');
 }
 
