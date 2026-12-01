@@ -1,0 +1,62 @@
+[
+  {
+    "id": "portfolio",
+    "year": "2026",
+    "title": "Portfolio",
+    "category": "Interface & Web",
+    "stack": "TypeScript",
+    "type": "external",
+    "url": "https://github.com/JoseAfonsoCunhaConceicao/Portfolio"
+  },
+  {
+    "id": "highest-tower-builder",
+    "year": "2026",
+    "title": "Highest Tower Builder",
+    "category": "Algoritmos & Otimização",
+    "stack": "Rust",
+    "type": "monograph"
+  },
+  {
+    "id": "webterminal",
+    "year": "2026",
+    "title": "WebTerminal",
+    "category": "Interface & Web",
+    "stack": "TypeScript",
+    "type": "external",
+    "url": "https://github.com/JoseAfonsoCunhaConceicao/WebTerminal"
+  },
+  {
+    "id": "mini-transformer",
+    "year": "2026",
+    "title": "Mini-Transformer RISC-V",
+    "category": "Arquitetura & Hardware",
+    "stack": "Assembly",
+    "type": "monograph"
+  },
+  {
+    "id": "invoice-system",
+    "year": "2026",
+    "title": "Invoice System",
+    "category": "Sistemas & Estruturas",
+    "stack": "C",
+    "type": "monograph"
+  },
+  {
+    "id": "logic-analysis-games-lp-project",
+    "year": "2026",
+    "title": "Logic Analysis Games",
+    "category": "Programação em Lógica",
+    "stack": "Prolog",
+    "type": "external",
+    "url": "https://github.com/JoseAfonsoCunhaConceicao/Logic-Analysis-Games-LP-Project"
+  },
+  {
+    "id": "scrabble-game-fp-project",
+    "year": "2025",
+    "title": "Scrabble Game",
+    "category": "Algoritmos & IA",
+    "stack": "Python",
+    "type": "external",
+    "url": "https://github.com/JoseAfonsoCunhaConceicao/Scrabble-Game-FP-Project"
+  }
+]

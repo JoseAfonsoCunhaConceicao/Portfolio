@@ -1,7 +1,7 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight, RotateCcw, SlidersHorizontal, X } from 'lucide-react';
 import { assertCondition } from '../core/assert';
-import { AUTHOR_PROFILE } from '../core/data';
+import githubArchive from '../core/githubArchive.json';
 import styles from './ArchiveIndexTable.module.css';
 
 export interface ArchiveItem {
@@ -14,77 +14,9 @@ export interface ArchiveItem {
   readonly url?: string;
 }
 
-const ARCHIVE_ITEMS: readonly ArchiveItem[] = [
-  {
-    id: 'kestrel',
-    year: '2026',
-    title: 'Kestrel',
-    category: 'Sistemas & Compiladores',
-    stack: 'TypeScript · Rust',
-    type: 'monograph',
-  },
-  {
-    id: 'dot-check',
-    year: '2026',
-    title: 'dot-check',
-    category: 'Ferramenta CLI',
-    stack: 'Rust',
-    type: 'external',
-    url: `${AUTHOR_PROFILE.githubUrl}/dot-check`,
-  },
-  {
-    id: 'forma-studio',
-    year: '2025',
-    title: 'Forma Studio',
-    category: 'Áudio DSP & Síntese',
-    stack: 'React · WebAudio',
-    type: 'monograph',
-  },
-  {
-    id: 'caderno-sync',
-    year: '2025',
-    title: 'Caderno Sync',
-    category: 'Dados & CRDT',
-    stack: 'TypeScript · WASM',
-    type: 'monograph',
-  },
-  {
-    id: 'min-http',
-    year: '2025',
-    title: 'min-http',
-    category: 'Rede & Protocolos',
-    stack: 'C / POSIX',
-    type: 'external',
-    url: `${AUTHOR_PROFILE.githubUrl}/min-http`,
-  },
-  {
-    id: 'grid-12',
-    year: '2025',
-    title: 'grid-12',
-    category: 'Utilitário Web',
-    stack: 'TypeScript · DOM',
-    type: 'external',
-    url: `${AUTHOR_PROFILE.githubUrl}/grid-12`,
-  },
-  {
-    id: 'menubar-timer',
-    year: '2024',
-    title: 'menubar-timer',
-    category: 'Nativo macOS',
-    stack: 'Swift',
-    type: 'external',
-    url: `${AUTHOR_PROFILE.githubUrl}/menubar-timer`,
-  },
-  {
-    id: 'pulse-watch',
-    year: '2024',
-    title: 'pulse-watch',
-    category: 'Monitorização & CLI',
-    stack: 'Rust',
-    type: 'external',
-    url: `${AUTHOR_PROFILE.githubUrl}/pulse-watch`,
-  },
-];
+const ARCHIVE_ITEMS: readonly ArchiveItem[] = githubArchive as readonly ArchiveItem[];
+const YEAR_OPTIONS = Array.from(new Set(ARCHIVE_ITEMS.map((item) => item.year))).sort((a, b) => b.localeCompare(a));
+const STACK_OPTIONS = Array.from(new Set(ARCHIVE_ITEMS.map((item) => item.stack)));
 
 interface ArchiveRowProps {
   readonly item: ArchiveItem;
@@ -237,8 +169,6 @@ function PaginationNav({ totalPages, safePage, onSelectPage }: PaginationNavProp
 }
 
 const PAGE_SIZE = 7;
-const YEAR_OPTIONS = ['2026', '2025', '2024'] as const;
-const STACK_OPTIONS = ['TypeScript', 'Rust', 'React', 'C / POSIX', 'Swift'] as const;
 
 interface ArchiveIndexTableProps {
   readonly onOpenProject: (projectId: string) => void;

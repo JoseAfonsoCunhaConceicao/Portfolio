@@ -10,9 +10,9 @@ interface ProjectsTriptychProps {
 }
 
 const PROJECT_MARKERS: Record<string, string> = {
-  kestrel: '01 / SISTEMAS',
-  'forma-studio': '02 / SÍNTESE DSP',
-  'caderno-sync': '03 / DADOS & CRDT',
+  'highest-tower-builder': '01 / ALGORITMOS · RUST',
+  'mini-transformer': '02 / ARQUITETURA · RISC-V',
+  'invoice-system': '03 / SISTEMAS · C',
 };
 
 interface TriptychColumnProps {
