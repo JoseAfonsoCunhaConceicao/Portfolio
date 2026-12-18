@@ -1,5 +1,14 @@
 [
   {
+    "id": "cloudist-so-project",
+    "year": "2026",
+    "title": "CloudIST",
+    "category": "Sistemas & Memória",
+    "stack": "C",
+    "type": "external",
+    "url": "https://github.com/JoseAfonsoCunhaConceicao/CloudIST-SO-Project"
+  },
+  {
     "id": "portfolio",
     "year": "2026",
     "title": "Portfolio",
